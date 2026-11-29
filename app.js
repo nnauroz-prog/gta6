@@ -43,14 +43,82 @@
     return data.entries.some(function (e) { return e.placeholder; });
   }
 
+  // Füllwörter, die bei Fragen ignoriert werden.
+  var STOPWORDS = {
+    wie: 1, was: 1, wo: 1, wann: 1, warum: 1, ich: 1, man: 1, der: 1, die: 1, das: 1,
+    den: 1, dem: 1, ein: 1, eine: 1, einen: 1, ist: 1, sind: 1, kann: 1,
+    bekomme: 1, mache: 1, gibt: 1, es: 1, und: 1, oder: 1, mit: 1, in: 1, im: 1,
+    am: 1, zu: 1, von: 1, auf: 1, für: 1, fuer: 1, the: 1, a: 1, to: 1, how: 1
+  };
+
+  // Eingaben, die auf andere Begriffe in den Daten zeigen.
+  var SYNONYMS = {
+    toeten: ["töten", "kill", "tote"],
+    töten: ["toeten", "kill", "tote"],
+    tote: ["töten", "toeten"],
+    kill: ["töten", "toeten"],
+    ohne: ["ohne töten", "pazifist", "non-lethal"],
+    pazifist: ["ohne töten", "non-lethal"],
+    gewaltfrei: ["ohne töten", "non-lethal", "pazifist"],
+    ende: ["enden", "finale"],
+    enden: ["ende", "finale"],
+    finale: ["enden", "ende"],
+    geheim: ["geheime", "nebenmission", "secret"],
+    geheime: ["geheim", "nebenmission", "secret"],
+    secret: ["geheim", "geheime"],
+    cheat: ["cheats", "codes"],
+    cheats: ["cheat", "codes"],
+    code: ["cheats", "codes"],
+    codes: ["cheat", "cheats"],
+    geld: ["money", "cash", "geld"],
+    money: ["geld", "cash"]
+  };
+
+  function tokenize(text) {
+    return text
+      .toLowerCase()
+      .replace(/[?!.,;:()"]/g, " ")
+      .split(/\s+/)
+      .filter(function (w) { return w.length >= 2 && !STOPWORDS[w]; });
+  }
+
+  // Liefert eine Trefferpunktzahl. 0 bedeutet kein Treffer.
+  function score(entry, query) {
+    var words = tokenize(query);
+    if (words.length === 0) return 1;
+    var title = entry.title.toLowerCase();
+    var tags = (entry.tags || []).join(" ").toLowerCase();
+    var body = [entry.summary, entry.details].join(" ").toLowerCase();
+    var total = 0;
+    var missing = 0;
+    words.forEach(function (w) {
+      var variants = [w].concat(SYNONYMS[w] || []);
+      var best = 0;
+      variants.forEach(function (v) {
+        if (title.indexOf(v) !== -1) best = Math.max(best, 3);
+        else if (tags.indexOf(v) !== -1) best = Math.max(best, 2);
+        else if (body.indexOf(v) !== -1) best = Math.max(best, 1);
+      });
+      if (best === 0) missing++;
+      total += best;
+    });
+    // Ein Eintrag muss mindestens die Hälfte der Begriffe treffen.
+    if (words.length - missing < Math.ceil(words.length / 2)) return 0;
+    return total;
+  }
+
   function matches(entry) {
     if (state.category !== "all" && entry.category !== state.category) return false;
-    if (!state.query) return true;
-    var haystack = [entry.title, entry.summary, entry.details]
-      .concat(entry.tags || [])
-      .join(" ")
-      .toLowerCase();
-    return haystack.indexOf(state.query) !== -1;
+    return !state.query || score(entry, state.query) > 0;
+  }
+
+  function sortedMatches() {
+    var list = data.entries.filter(matches);
+    if (!state.query) return list;
+    return list
+      .map(function (e) { return { e: e, s: score(e, state.query) }; })
+      .sort(function (a, b) { return b.s - a.s; })
+      .map(function (x) { return x.e; });
   }
 
   function renderFilters() {
@@ -166,7 +234,7 @@
 
   function render() {
     renderProgress();
-    var shown = data.entries.filter(matches);
+    var shown = sortedMatches();
     els.list.innerHTML = "";
     if (shown.length === 0) {
       var empty = document.createElement("li");

@@ -275,5 +275,108 @@ window.GUIDE = {
         { title: "Gamer Blurb: 17 Tips", url: "https://gamerblurb.com/articles/gta-6-tips-and-tricks-17-things-you-should-know" }
       ]
     }
+    ,
+    {
+      id: "story-points-of-no-return",
+      category: "tips",
+      title: "Story: Punkte ohne Rückweg",
+      summary: "Momente, in denen Inhalte für immer verloren gehen. Vorher speichern.",
+      details:
+        "- Kapitel 1 'Tourist Trap': Jasons Haus und das Bargeld gehen verloren. Vorher einen eigenen Spielstand anlegen und Geld einzahlen.\n" +
+        "- Kapitel 2 'Checking Out': Das Starlet Motel schließt endgültig.\n" +
+        "- Kapitel 4: Nach 'VCIA Takedown' auf die Nachricht warten oder 'Call Valentina Back' abschließen.\n" +
+        "- Letzte Mission (Kapitel 5): Vorher einen Spielstand behalten.\n" +
+        "Zeitlich begrenzt, also verpassbar: 'Steal the Scooter' (Kapitel 1), 'Race Against Yago' (Kapitel 3, wenn die Sanduhr erscheint), 'This Is a Free Call From…' (Kapitel 4, nur Lucia).",
+      tags: ["story", "kapitel", "verpassen", "speichern", "missionen"],
+      confidence: "teilweise",
+      spoiler: true,
+      sources: [
+        { title: "GGYAP: Walkthrough (91 Missionen)", url: "https://ggyap.com/gta-6/walkthrough/" },
+        { title: "GTA Scoop: Walkthrough", url: "https://gtascoop.com/walkthrough/" },
+        { title: "KeenGamer: Walkthrough", url: "https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/" },
+        { title: "Promptowy: Missionsliste", url: "https://promptowy.com/en/gta-6/gta-6-walkthrough-mission-list/" }
+      ]
+    },
+    {
+      id: "story-mission-count",
+      category: "tips",
+      title: "Wie viele Story-Missionen gibt es?",
+      summary: "Die Quellen nennen 91 Missionen in 5 Kapiteln. Zählweise unterscheidet sich.",
+      details:
+        "Mehrere Walkthroughs nennen 91 Story-Missionen in 5 Kapiteln. Manche zählen den Prolog getrennt, daher die Abweichungen. Für die Orientierung einen einzigen vollständigen Walkthrough durchgehend nutzen.",
+      tags: ["story", "missionen", "anzahl"],
+      confidence: "teilweise",
+      spoiler: false,
+      sources: [
+        { title: "EGW: 91 Missionen in 5 Kapiteln", url: "https://egw.news/gaming/news/38804/gta-6-walkthrough-all-91-missions-across-5-chapter-AnE2MUtaY" },
+        { title: "Game8: Liste der Hauptmissionen", url: "https://game8.co/games/GTA-6/archives/638071" }
+      ]
+    },
+    {
+      id: "map-six-regions",
+      category: "tips",
+      title: "Karte: Die sechs Regionen von Leonida",
+      summary: "Vice City, Leonida Keys, Grassrivers, Port Gellhorn, Ambrosia, Mount Kalaga.",
+      details:
+        "Vice City: die Hauptstadt im Südosten, mit Stränden, Nachtleben und großem Kreuzfahrthafen.\n" +
+        "Grassrivers: westlich von Vice City, Sümpfe, Airboats, Alligatoren, dünn besiedelt.\n" +
+        "Mount Kalaga: Nationalpark im Norden, Hinterland.\n" +
+        "Ambrosia: Lage laut Quellen unterschiedlich, eine Quelle beschreibt eine Zuckerstadt mit Raffinerien.\n" +
+        "Die Karte ist laut Quellen die bisher größte von Rockstar. Die Flächenangaben sind Schätzungen.",
+      tags: ["karte", "regionen", "leonida", "vice city"],
+      confidence: "teilweise",
+      spoiler: false,
+      sources: [
+        { title: "Mobalytics: Interaktive Karte", url: "https://mobalytics.gg/gamebase/guides/grand-theft-auto-6-interactive-map" },
+        { title: "GTABase: Map Locations", url: "https://www.gtabase.com/gta-6/map-locations/" },
+        { title: "AllGTAWorld: Map Locations", url: "https://allgtaworld.com/guides/gta-6-map-locations" }
+      ]
+    },
+    {
+      id: "stealth-gone-fishing",
+      category: "pacifist",
+      title: "Gone Fishing: Stealth ohne Tote",
+      summary: "Laut einem Videoguide ohne Entdeckung und ohne Tötungen machbar.",
+      details:
+        "Ein Videoguide zeigt die Mission vollständig ohne Entdeckung und ohne Tötungen, von der Hilfe für Donnie bis zur Flucht im Wasserflugzeug. Nur eine Quelle, daher nicht unabhängig geprüft.",
+      tags: ["ohne töten", "stealth", "mission"],
+      confidence: "unklar",
+      spoiler: false,
+      sources: [
+        { title: "YouTube: Gone Fishing Stealth Guide", url: "https://www.youtube.com/watch?v=k3HBYmM500Q" }
+      ]
+    },
+    {
+      id: "stealth-cartel-heist",
+      category: "pacifist",
+      title: "Cartel Heist: Stealth-Variante",
+      summary: "Laut Game Rant mit Stealth machbar, alle Figuren überleben.",
+      details:
+        "Ein Guide von Game Rant beschreibt eine Stealth-Variante mit 10.000.000 $ Beute und dem Überleben aller Figuren. Ein Spieler dagegen meldet, dass sein nicht-tödlicher Versuch in 'Checking Out' gescheitert ist, weil Gegner nach Beinschüssen wieder aufstanden.",
+      tags: ["ohne töten", "stealth", "raub", "cartel"],
+      confidence: "unklar",
+      spoiler: false,
+      sources: [
+        { title: "Game Rant: Cartel Heist Stealth", url: "https://gamerant.com/gta-6-cartel-heist-stealth-guide-save-nicole/" },
+        { title: "gitm.gg: Non-Lethal Versuch", url: "https://gitm.gg/guides/gta-6-non-lethal/" }
+      ]
+    },
+    {
+      id: "stealth-mechanics",
+      category: "pacifist",
+      title: "Stealth-Takedowns und nicht-tödliche Munition",
+      summary: "Tastenkombinationen und Munition für Betäubungen.",
+      details:
+        "- Stealth-Takedown: PS5 R2 gedrückt halten, dann Viereck wiederholt drücken. Xbox: RT gedrückt halten, dann X.\n" +
+        "- In 'Doggie Bag' ist Lucias Schalldämpfer-Pistole mit nicht-tödlicher Munition geladen. Ein Kopfschuss betäubt die Wache.\n" +
+        "- Gang-Verstecke: Eine hintere Tür an einer Fassade aufzubrechen löst sofort den Alarm aus.",
+      tags: ["ohne töten", "stealth", "steuerung", "munition"],
+      confidence: "teilweise",
+      spoiler: false,
+      sources: [
+        { title: "Game8: Stealth Takedown", url: "https://game8.co/games/GTA-6/archives/638557" },
+        { title: "RetroBroker: Stealth Guide", url: "https://retrobroker.com/en-US/us/blog/gta-6-stealth-guide" }
+      ]
+    }
   ]
 };

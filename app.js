@@ -3,6 +3,11 @@
 
   var data = window.GUIDE || { categories: [], entries: [] };
   var STORAGE_KEY = "gta6-guide-done";
+  var CONFIDENCE_LABEL = {
+    belegt: "Quellen stimmen überein",
+    teilweise: "Details unsicher",
+    unklar: "Quellen widersprechen sich"
+  };
 
   var state = { query: "", category: "all", done: loadDone() };
 
@@ -109,6 +114,18 @@
       ph.textContent = "Platzhalter";
       h2.appendChild(ph);
     }
+    if (entry.spoiler) {
+      var sp = document.createElement("span");
+      sp.className = "badge badge-warn";
+      sp.textContent = "Spoiler";
+      h2.appendChild(sp);
+    }
+    if (entry.confidence) {
+      var conf = document.createElement("span");
+      conf.className = "badge";
+      conf.textContent = CONFIDENCE_LABEL[entry.confidence] || entry.confidence;
+      h2.appendChild(conf);
+    }
 
     var summary = document.createElement("p");
     summary.className = "summary";
@@ -128,6 +145,21 @@
       det.appendChild(sum);
       det.appendChild(p);
       li.appendChild(det);
+    }
+    if (entry.sources && entry.sources.length) {
+      var srcWrap = document.createElement("p");
+      srcWrap.className = "sources";
+      srcWrap.appendChild(document.createTextNode("Quellen: "));
+      entry.sources.forEach(function (s, i) {
+        var a = document.createElement("a");
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = s.title;
+        srcWrap.appendChild(a);
+        if (i < entry.sources.length - 1) srcWrap.appendChild(document.createTextNode(" · "));
+      });
+      li.appendChild(srcWrap);
     }
     return li;
   }

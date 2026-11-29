@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GTA 6 Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>GTA 6 Guide</h1>
+    <p class="progress-wrap">
+      Fortschritt: <span id="progress-text">0 / 0</span>
+      <progress id="progress" max="1" value="0"></progress>
+    </p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <label class="search">
+        <span class="sr-only">Suche</span>
+        <input id="search" type="search" placeholder="Suchen nach Titel, Tags, Text …" autocomplete="off">
+      </label>
+      <div id="filters" class="filters" role="group" aria-label="Kategorie"></div>
+    </section>
+
+    <p id="notice" class="notice" hidden></p>
+    <ul id="list" class="list" aria-live="polite"></ul>
+  </main>
+
+  <script src="data/guide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
